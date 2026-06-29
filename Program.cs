@@ -1,5 +1,7 @@
+
 using KlaviyoTest.Infrastructure;
 using KlaviyoTest.Klaviyo.Services;
+using KlaviyoTest.Klaviyo.Mappers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,10 +19,8 @@ builder.Services.AddHttpClient(nameof(IKlaviyoApiClient), client =>
 builder.Services.AddScoped<IKlaviyoApiClient, KlaviyoApiClient>();
 
 // ── Vos services ───────────────────────────────────────────────────────────
-// Décommentez ces lignes après avoir créé vos classes.
-
-// builder.Services.AddScoped<IKlaviyoMemberMapper, KlaviyoMemberMapper>();
-// builder.Services.AddScoped<IKlaviyoMemberSyncService, KlaviyoMemberSyncService>();
+builder.Services.AddScoped<IKlaviyoMemberMapper, KlaviyoMemberMapper>();
+builder.Services.AddScoped<IKlaviyoMemberSyncService, KlaviyoMemberSyncService>();
 
 // ───────────────────────────────────────────────────────────────────────────
 
